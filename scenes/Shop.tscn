@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://txmt3ig38324"]
+
+[ext_resource type="Texture2D" uid="uid://81ni5niijurq" path="res://assets/sprites/shop/shop_background.png" id="1_t4md6"]
+[ext_resource type="Texture2D" uid="uid://cw8tsk6mx6t4v" path="res://assets/sprites/shop/shop_palletes.png" id="2_cimqq"]
+[ext_resource type="Texture2D" uid="uid://cseru0gioqqvr" path="res://assets/sprites/shop/shop_crate.png" id="3_yltc6"]
+[ext_resource type="Texture2D" uid="uid://b07xcm3g53vtu" path="res://assets/sprites/shop/shop_rope.png" id="4_yltc6"]
+[ext_resource type="Texture2D" uid="uid://cbfjhbjpc1vv1" path="res://assets/sprites/shop/shop_shelf.png" id="5_fpbbi"]
+
+[node name="Shop" type="Node2D" unique_id=705040362]
+
+[node name="background" type="Sprite2D" parent="." unique_id=1078550184]
+position = Vector2(480, 270)
+texture = ExtResource("1_t4md6")
+
+[node name="background_shade" type="ColorRect" parent="background" unique_id=338946741]
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0, 0, 0, 0.6039216)
+
+[node name="crates" type="Node2D" parent="." unique_id=1025382775]
+
+[node name="ShopPalletes" type="Sprite2D" parent="crates" unique_id=394750504]
+position = Vector2(924, 458)
+texture = ExtResource("2_cimqq")
+
+[node name="crateL" type="Sprite2D" parent="crates" unique_id=521599543]
+position = Vector2(312, 484)
+texture = ExtResource("3_yltc6")
+
+[node name="crateR" type="Sprite2D" parent="crates" unique_id=320042971]
+position = Vector2(716, 484)
+texture = ExtResource("3_yltc6")
+
+[node name="shelves" type="Node2D" parent="." unique_id=53597586]
+
+[node name="ropeL" type="Sprite2D" parent="shelves" unique_id=1194027535]
+position = Vector2(626, 113)
+texture = ExtResource("4_yltc6")
+
+[node name="ropeR" type="Sprite2D" parent="shelves" unique_id=1314182028]
+position = Vector2(876, 101)
+texture = ExtResource("4_yltc6")
+
+[node name="shelfD" type="Sprite2D" parent="shelves" unique_id=1646323721]
+position = Vector2(749, 217)
+texture = ExtResource("5_fpbbi")
