@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b2bp7knlj3v0"]
+
+[ext_resource type="Script" uid="uid://c8vnrgf4a4qee" path="res://scripts/transition_sign.gd" id="1_f7lvt"]
+[ext_resource type="Texture2D" uid="uid://01k4p8mygxgu" path="res://assets/sprites/shop/shop_hanging_sign.png" id="1_pmf8u"]
+[ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="3_n30cq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lb6t8"]
+size = Vector2(84, 47)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lb6t8"]
+font = ExtResource("3_n30cq")
+
+[node name="TransitionSign" type="Control" unique_id=864514202 node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_f7lvt")
+label = NodePath("label")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=322314562]
+texture = ExtResource("1_pmf8u")
+
+[node name="area" type="Area2D" parent="." unique_id=981342809]
+
+[node name="collision" type="CollisionShape2D" parent="area" unique_id=341851513]
+position = Vector2(0, 13.5)
+shape = SubResource("RectangleShape2D_lb6t8")
+
+[node name="label" type="Label" parent="." unique_id=1569549207]
+layout_mode = 0
+offset_left = -36.0
+offset_top = 5.0
+offset_right = 36.0
+offset_bottom = 28.0
+text = "TEST"
+label_settings = SubResource("LabelSettings_lb6t8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="input_event" from="area" to="." method="_on_area_input_event"]

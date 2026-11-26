@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cb8f6jl3afnid"]
+
+[ext_resource type="Script" uid="uid://cs6dpg1k0mv8g" path="res://scripts/shop_price_tag.gd" id="1_g6kw1"]
+[ext_resource type="Texture2D" uid="uid://crft4j1w2qn8i" path="res://assets/sprites/shop/shop_price_stand.png" id="2_g6kw1"]
+[ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="3_f00kx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lb6t8"]
+font = ExtResource("3_f00kx")
+font_size = 20
+
+[node name="ShopPriceStand" type="Node2D" unique_id=1070029844 node_paths=PackedStringArray("price_label")]
+script = ExtResource("1_g6kw1")
+price_label = NodePath("price_label")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=929525445]
+texture = ExtResource("2_g6kw1")
+
+[node name="price_label" type="Label" parent="." unique_id=232838549]
+offset_left = -19.0
+offset_top = -12.0
+offset_right = 11.0
+offset_bottom = 14.0
+text = "70"
+label_settings = SubResource("LabelSettings_lb6t8")
+horizontal_alignment = 1

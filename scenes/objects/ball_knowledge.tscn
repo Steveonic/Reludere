@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://y8tsviwicc1t"]
+
+[ext_resource type="Texture2D" uid="uid://c8chfa3mlgjo4" path="res://assets/sprites/shop/shop_ball_knowledge.png" id="1_7y4eq"]
+[ext_resource type="Script" uid="uid://ca0ryveajx2xa" path="res://scripts/ball_knowledge.gd" id="1_w6xmm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijhxg"]
+size = Vector2(80, 80)
+
+[node name="BallKnowledge" type="Control" unique_id=415137621]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_w6xmm")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1488367434]
+texture = ExtResource("1_7y4eq")
+
+[node name="area" type="Area2D" parent="." unique_id=774526126]
+
+[node name="collision" type="CollisionShape2D" parent="area" unique_id=1113472532]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_ijhxg")
+
+[connection signal="input_event" from="area" to="." method="_on_area_input_event"]
