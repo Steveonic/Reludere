@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjnwwl0ijico6"]
+
+[ext_resource type="Script" uid="uid://dg6c3pxjk1uxh" path="res://grass.gd" id="1_u52ul"]
+[ext_resource type="Script" uid="uid://bfxyudn12oogs" path="res://level.gd" id="1_vonw3"]
+
+[node name="Level" type="Node2D" unique_id=1551113492]
+script = ExtResource("1_vonw3")
+
+[node name="Area2D" type="Node2D" parent="." unique_id=990719814]
+position = Vector2(480, 270)
+script = ExtResource("1_u52ul")
+field_size = Vector2(960, 540)
+patch_size = 140.0
+blade_height = 12.0
+blade_width = 4.0
