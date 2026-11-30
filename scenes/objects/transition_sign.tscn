@@ -10,18 +10,11 @@ size = Vector2(84, 47)
 [sub_resource type="LabelSettings" id="LabelSettings_lb6t8"]
 font = ExtResource("3_n30cq")
 
-<<<<<<< HEAD
-[node name="TransitionSign" type="Control" unique_id=864514202 node_paths=PackedStringArray("label")]
-layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1_f7lvt")
-=======
 [node name="TransitionSign" type="Control" unique_id=864514202 node_paths=PackedStringArray("sprite", "label")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_f7lvt")
 sprite = NodePath("sprite")
->>>>>>> 75505572a6bc9e2041c9f2c82a45b436d7393b2c
 label = NodePath("label")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=322314562]
@@ -39,17 +32,11 @@ offset_left = -36.0
 offset_top = 5.0
 offset_right = 36.0
 offset_bottom = 28.0
-<<<<<<< HEAD
-text = "TEST"
-=======
->>>>>>> 75505572a6bc9e2041c9f2c82a45b436d7393b2c
 label_settings = SubResource("LabelSettings_lb6t8")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="input_event" from="area" to="." method="_on_area_input_event"]
-<<<<<<< HEAD
-=======
 [connection signal="mouse_entered" from="area" to="." method="_on_area_mouse_entered"]
 [connection signal="mouse_exited" from="area" to="." method="_on_area_mouse_exited"]
->>>>>>> 75505572a6bc9e2041c9f2c82a45b436d7393b2c
+

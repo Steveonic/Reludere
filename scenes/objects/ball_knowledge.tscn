@@ -2,18 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://c8chfa3mlgjo4" path="res://assets/sprites/shop/shop_ball_knowledge.png" id="1_7y4eq"]
 [ext_resource type="Script" uid="uid://ca0ryveajx2xa" path="res://scripts/ball_knowledge.gd" id="1_w6xmm"]
-<<<<<<< HEAD
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ijhxg"]
-size = Vector2(80, 80)
-
-[node name="BallKnowledge" type="Control" unique_id=415137621]
-layout_mode = 3
-anchors_preset = 0
-script = ExtResource("1_w6xmm")
-
-[node name="sprite" type="Sprite2D" parent="." unique_id=1488367434]
-=======
 [ext_resource type="Shader" uid="uid://evmb6tftgm2y" path="res://shaders/3d_card.gdshader" id="2_tje6t"]
 [ext_resource type="Script" uid="uid://ddigd2mc40f7w" path="res://scripts/hover3d_component.gd" id="4_0wj83"]
 
@@ -39,18 +27,11 @@ sprite = NodePath("sprite")
 [node name="sprite" type="Sprite2D" parent="." unique_id=1488367434]
 modulate = Color(0.8862745, 0.8862745, 0.8862745, 1)
 material = SubResource("ShaderMaterial_n30cq")
->>>>>>> 75505572a6bc9e2041c9f2c82a45b436d7393b2c
 texture = ExtResource("1_7y4eq")
 
 [node name="area" type="Area2D" parent="." unique_id=774526126]
 
 [node name="collision" type="CollisionShape2D" parent="area" unique_id=1113472532]
-<<<<<<< HEAD
-position = Vector2(-2, 0)
-shape = SubResource("RectangleShape2D_ijhxg")
-
-[connection signal="input_event" from="area" to="." method="_on_area_input_event"]
-=======
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_ijhxg")
 
@@ -63,4 +44,4 @@ metadata/_custom_type_script = "uid://ddigd2mc40f7w"
 [connection signal="input_event" from="area" to="." method="_on_area_input_event"]
 [connection signal="mouse_entered" from="area" to="." method="_on_area_mouse_entered"]
 [connection signal="mouse_exited" from="area" to="." method="_on_area_mouse_exited"]
->>>>>>> 75505572a6bc9e2041c9f2c82a45b436d7393b2c
+
