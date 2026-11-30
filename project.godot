@@ -21,8 +21,9 @@ window/size/viewport_width=960
 window/size/viewport_height=540
 window/size/window_width_override=1920
 window/size/window_height_override=1080
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+window/stretch/scale_mode="integer"
 
 [editor]
 
@@ -50,3 +51,14 @@ restart={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[shader_globals]
+
+shadow_offset={
+"type": "vec2",
+"value": Vector2(2, -2)
+}
+shadow_strength={
+"type": "float",
+"value": 0.7
+}

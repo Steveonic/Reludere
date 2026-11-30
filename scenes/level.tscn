@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cjnwwl0ijico6"]
+
+[ext_resource type="Script" uid="uid://bfxyudn12oogs" path="res://scripts/level.gd" id="1_w7c3h"]
+[ext_resource type="Script" uid="uid://dg6c3pxjk1uxh" path="res://scripts/grass.gd" id="2_w8frs"]
+[ext_resource type="PackedScene" uid="uid://bm55aevnx7wcg" path="res://scenes/ball.tscn" id="3_w8frs"]
+
+[sub_resource type="Environment" id="Environment_4kxuq"]
+
+[node name="Level" type="Node3D" unique_id=1049809796]
+process_priority = 100
+script = ExtResource("1_w7c3h")
+
+[node name="Grass" type="Node3D" parent="." unique_id=587853059]
+process_priority = 100
+script = ExtResource("2_w8frs")
+pixel_size = 0.05
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=864013672]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 50, 50)
+fov = 25.0
+size = 540.0
+near = 20.0
+
+[node name="Ball" parent="." unique_id=1142851702 instance=ExtResource("3_w8frs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2069407, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1622630858]
+environment = SubResource("Environment_4kxuq")

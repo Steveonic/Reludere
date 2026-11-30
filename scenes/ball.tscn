@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bm55aevnx7wcg"]
+
+[ext_resource type="PackedScene" uid="uid://booqwq521alwv" path="res://assets/balls/Based_ball.glb" id="1_7s4qf"]
+[ext_resource type="PackedScene" uid="uid://ubuogfhnj3c5" path="res://assets/balls/d20.glb" id="2_jj7gd"]
+[ext_resource type="PackedScene" uid="uid://lyfbyqbvcn3i" path="res://assets/balls/Eye.glb" id="3_fwo8l"]
+[ext_resource type="PackedScene" uid="uid://da5kjyykdbu5h" path="res://assets/balls/Freaking_around.glb" id="4_v8l5b"]
+[ext_resource type="PackedScene" uid="uid://dcyfuq1gbubwg" path="res://assets/balls/Ice_cube.glb" id="5_iijjg"]
+[ext_resource type="PackedScene" uid="uid://2qweqk23ndx8" path="res://assets/balls/Nude_beach.glb" id="6_f7kxq"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cbx31"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4kxuq"]
+radius = 1.0
+
+[node name="Ball" type="RigidBody3D" unique_id=1142851702]
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_cbx31")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1130126628]
+shape = SubResource("SphereShape3D_4kxuq")
+
+[node name="Based_ball" parent="." unique_id=98902379 instance=ExtResource("1_7s4qf")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+visible = false
+
+[node name="d20" parent="." unique_id=2067110253 instance=ExtResource("2_jj7gd")]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+visible = false
+
+[node name="Eye" parent="." unique_id=1918159041 instance=ExtResource("3_fwo8l")]
+visible = false
+
+[node name="Freaking_around" parent="." unique_id=178421151 instance=ExtResource("4_v8l5b")]
+visible = false
+
+[node name="Ice_cube" parent="." unique_id=1785316402 instance=ExtResource("5_iijjg")]
+visible = false
+
+[node name="Nude_beach" parent="." unique_id=1843243383 instance=ExtResource("6_f7kxq")]
