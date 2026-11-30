@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://i4mc40j3wt4u"]
+
+[ext_resource type="Texture2D" uid="uid://cx15y6aqhd8g6" path="res://assets/sprites/shop/shopkeep/body_back.png" id="1_hlt3s"]
+[ext_resource type="Script" uid="uid://blfjsf1s2tbtk" path="res://scripts/shopkeep.gd" id="1_wpqd5"]
+[ext_resource type="Texture2D" uid="uid://c04l080wuivwf" path="res://assets/sprites/shop/shopkeep/smoke1.png" id="2_uy53p"]
+[ext_resource type="Shader" uid="uid://bfvjsl736ho2v" path="res://shaders/shopkeep_glow.gdshader" id="3_uy53p"]
+[ext_resource type="Texture2D" uid="uid://f16ya7qfxrkc" path="res://assets/sprites/shop/shopkeep/mouth_neutral.png" id="3_yom7b"]
+[ext_resource type="Texture2D" uid="uid://hedvbisa0kg2" path="res://assets/sprites/shop/shopkeep/eyes_confused.png" id="4_bwi6y"]
+[ext_resource type="Material" uid="uid://447si7pyb0na" path="res://shaders/shopkeep_eyes_material.tres" id="4_yom7b"]
+[ext_resource type="Texture2D" uid="uid://bmwm1hpioacwu" path="res://assets/sprites/shop/shopkeep/eyes_contempt.png" id="5_wpqd5"]
+[ext_resource type="Material" uid="uid://cukdjx450d3k6" path="res://shaders/shopkeep_mouth_material.tres" id="6_bwi6y"]
+[ext_resource type="Texture2D" uid="uid://ddr6nnxl28v1w" path="res://assets/sprites/shop/shopkeep/eyes_mocking.png" id="6_ksn8x"]
+[ext_resource type="Texture2D" uid="uid://su7blkl5e8bx" path="res://assets/sprites/shop/shopkeep/eyes_normal.png" id="7_kootp"]
+[ext_resource type="Texture2D" uid="uid://dtf3qnn5fqees" path="res://assets/sprites/shop/shopkeep/eyes_surpriced.png" id="8_0vvqo"]
+[ext_resource type="Texture2D" uid="uid://c5m82a3cytb7y" path="res://assets/sprites/shop/shopkeep/mouth_normal.png" id="9_yo264"]
+[ext_resource type="Texture2D" uid="uid://xqjj6td0viid" path="res://assets/sprites/shop/shopkeep/mouth_sad.png" id="10_jnf16"]
+[ext_resource type="Texture2D" uid="uid://dbtq8kugva55f" path="res://assets/sprites/shop/shopkeep/mouth_small.png" id="11_yvtju"]
+[ext_resource type="Texture2D" uid="uid://bftxwkmo7k1hf" path="res://assets/sprites/shop/shopkeep/mouth_smiley.png" id="12_808xt"]
+[ext_resource type="Texture2D" uid="uid://bbl1dwe20qedj" path="res://assets/sprites/shop/shopkeep/body_front.png" id="13_ne3jl"]
+[ext_resource type="Texture2D" uid="uid://cp8f6aryxqdfl" path="res://assets/sprites/shop/shopkeep/arm_pray.png" id="14_y4cge"]
+[ext_resource type="Texture2D" uid="uid://csf4ktxro1skk" path="res://assets/sprites/shop/shopkeep/arm_right.png" id="15_dqp25"]
+[ext_resource type="Texture2D" uid="uid://byecfji2b61wc" path="res://assets/sprites/shop/shopkeep/glove_palm.png" id="16_ka5vo"]
+[ext_resource type="Texture2D" uid="uid://dlb7mk8immvyp" path="res://assets/sprites/shop/shopkeep/glove_point.png" id="17_wl1hp"]
+[ext_resource type="Texture2D" uid="uid://dfi6n8o8fu35p" path="res://assets/sprites/shop/shopkeep/glove_pray.png" id="18_776wj"]
+
+[sub_resource type="Gradient" id="Gradient_lb6t8"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6emse"]
+shader = ExtResource("3_uy53p")
+shader_parameter/glow_color = Color(1, 0.1, 0, 1)
+shader_parameter/glow_radius = 12.0
+shader_parameter/base_intensity = 1.5
+shader_parameter/pulse_speed = 3.0
+shader_parameter/pulse_amount = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bwi6y"]
+shader = ExtResource("3_uy53p")
+shader_parameter/glow_color = Color(1, 0.1, 0, 1)
+shader_parameter/glow_radius = 3.0000001425
+shader_parameter/base_intensity = 1.50000007125
+shader_parameter/pulse_speed = 0.50000002375
+shader_parameter/pulse_amount = 0.50000002375
+
+[node name="Shopkeep" type="Node2D" unique_id=2032740279]
+script = ExtResource("1_wpqd5")
+
+[node name="body_back" type="Sprite2D" parent="." unique_id=245451329]
+position = Vector2(-3, -193)
+texture = ExtResource("1_hlt3s")
+
+[node name="face" type="Node2D" parent="." unique_id=1049113996]
+
+[node name="smoke_face" type="CPUParticles2D" parent="face" unique_id=731598492]
+position = Vector2(0, -242)
+amount = 64
+texture = ExtResource("2_uy53p")
+lifetime = 0.31
+emission_shape = 1
+emission_sphere_radius = 49.9
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_lb6t8")
+
+[node name="smoke_mouth" type="CPUParticles2D" parent="face" unique_id=1448263984]
+position = Vector2(-1, -219)
+amount = 64
+texture = ExtResource("2_uy53p")
+lifetime = 0.31
+emission_shape = 3
+emission_rect_extents = Vector2(70, 5)
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_min = 0.5
+color_ramp = SubResource("Gradient_lb6t8")
+
+[node name="smoke_hornL" type="CPUParticles2D" parent="face" unique_id=1373002885]
+position = Vector2(-32, -315)
+amount = 64
+texture = ExtResource("2_uy53p")
+lifetime = 0.31
+emission_shape = 3
+emission_rect_extents = Vector2(5, 40)
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_min = 0.5
+color_ramp = SubResource("Gradient_lb6t8")
+
+[node name="smoke_hornR" type="CPUParticles2D" parent="face" unique_id=719868804]
+position = Vector2(32, -315)
+amount = 64
+texture = ExtResource("2_uy53p")
+lifetime = 0.31
+emission_shape = 3
+emission_rect_extents = Vector2(5, 40)
+gravity = Vector2(0, 0)
+angle_max = 360.0
+scale_amount_min = 0.5
+color_ramp = SubResource("Gradient_lb6t8")
+
+[node name="eyes" type="Node2D" parent="face" unique_id=1908033220]
+material = SubResource("ShaderMaterial_6emse")
+position = Vector2(2, -1)
+
+[node name="EyesConfused" type="Sprite2D" parent="face/eyes" unique_id=845709954]
+visible = false
+material = ExtResource("4_yom7b")
+position = Vector2(-2, -257)
+texture = ExtResource("4_bwi6y")
+
+[node name="EyesContempt" type="Sprite2D" parent="face/eyes" unique_id=1629857779]
+visible = false
+material = ExtResource("6_bwi6y")
+position = Vector2(-2, -257)
+texture = ExtResource("5_wpqd5")
+
+[node name="EyesMocking" type="Sprite2D" parent="face/eyes" unique_id=1965185659]
+visible = false
+material = ExtResource("6_bwi6y")
+position = Vector2(-3, -257)
+texture = ExtResource("6_ksn8x")
+
+[node name="EyesNormal" type="Sprite2D" parent="face/eyes" unique_id=503472883]
+material = ExtResource("6_bwi6y")
+position = Vector2(-4, -257)
+texture = ExtResource("7_kootp")
+
+[node name="EyesSurprised" type="Sprite2D" parent="face/eyes" unique_id=700822706]
+visible = false
+material = ExtResource("6_bwi6y")
+position = Vector2(-2, -257)
+texture = ExtResource("8_0vvqo")
+
+[node name="mouths" type="Node2D" parent="face" unique_id=1239298627]
+
+[node name="MouthNormal" type="Sprite2D" parent="face/mouths" unique_id=851974629]
+material = SubResource("ShaderMaterial_bwi6y")
+position = Vector2(-1, -220)
+texture = ExtResource("9_yo264")
+
+[node name="MouthSad" type="Sprite2D" parent="face/mouths" unique_id=1345111947]
+visible = false
+material = SubResource("ShaderMaterial_bwi6y")
+position = Vector2(-1, -220)
+texture = ExtResource("10_jnf16")
+
+[node name="MouthSmall" type="Sprite2D" parent="face/mouths" unique_id=1593763286]
+visible = false
+material = SubResource("ShaderMaterial_bwi6y")
+position = Vector2(-1, -220)
+texture = ExtResource("11_yvtju")
+
+[node name="MouthSmiley" type="Sprite2D" parent="face/mouths" unique_id=846793764]
+visible = false
+material = SubResource("ShaderMaterial_bwi6y")
+position = Vector2(-1, -220)
+texture = ExtResource("12_808xt")
+
+[node name="MouthNeutral" type="Sprite2D" parent="face/mouths" unique_id=7026275]
+visible = false
+material = SubResource("ShaderMaterial_bwi6y")
+position = Vector2(1, -221)
+texture = ExtResource("3_yom7b")
+
+[node name="body_front" type="Sprite2D" parent="." unique_id=1163385627]
+position = Vector2(0, -102)
+texture = ExtResource("13_ne3jl")
+
+[node name="arms" type="Node2D" parent="." unique_id=277373441]
+
+[node name="ArmPray" type="Sprite2D" parent="arms" unique_id=1443076609]
+visible = false
+position = Vector2(0, -56)
+texture = ExtResource("14_y4cge")
+
+[node name="ArmRight" type="Sprite2D" parent="arms" unique_id=2075759215]
+visible = false
+position = Vector2(125, -56)
+texture = ExtResource("15_dqp25")
+
+[node name="gloves" type="Node2D" parent="." unique_id=2003615580]
+
+[node name="GlovePalm" type="Sprite2D" parent="gloves" unique_id=81547517]
+visible = false
+position = Vector2(205, -113)
+texture = ExtResource("16_ka5vo")
+
+[node name="GlovePoint" type="Sprite2D" parent="gloves" unique_id=1284755100]
+visible = false
+position = Vector2(199, -113)
+texture = ExtResource("17_wl1hp")
+
+[node name="GlovePray" type="Sprite2D" parent="gloves" unique_id=1137590255]
+visible = false
+position = Vector2(0, -110)
+texture = ExtResource("18_776wj")
