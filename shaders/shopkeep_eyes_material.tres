@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://447si7pyb0na"]
+
+[ext_resource type="Shader" uid="uid://bfvjsl736ho2v" path="res://shaders/shopkeep_glow.gdshader" id="1_l3bco"]
+
+[resource]
+shader = ExtResource("1_l3bco")
+shader_parameter/glow_color = Color(1, 0.1, 0, 1)
+shader_parameter/glow_radius = 6.000000285
+shader_parameter/base_intensity = 1.5000000712500001
+shader_parameter/pulse_speed = 0.50000002375
+shader_parameter/pulse_amount = 1.0000000475
