@@ -11,8 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://b2bp7knlj3v0" path="res://scenes/objects/transition_sign.tscn" id="6_skkvx"]
 [ext_resource type="PackedScene" uid="uid://cb8f6jl3afnid" path="res://scenes/objects/shop_price_stand.tscn" id="8_ht580"]
 [ext_resource type="PackedScene" uid="uid://i4mc40j3wt4u" path="res://scenes/objects/shopkeep.tscn" id="11_toxd1"]
+[ext_resource type="PackedScene" uid="uid://cquv1k1ouhaim" path="res://scenes/objects/shop_item_card.tscn" id="12_47hci"]
+[ext_resource type="PackedScene" uid="uid://dluyt6hcr51xb" path="res://scenes/objects/tooltip.tscn" id="13_hd80v"]
 
-[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4")]
+[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4", "shop_cards", "tooltip")]
 script = ExtResource("1_eo1la")
 shopkeep = NodePath("Shopkeep")
 obstacles_price1 = NodePath("crates/ShopPriceTag1")
@@ -25,6 +27,8 @@ artefact_price1 = NodePath("shelves/ShopPriceStand1")
 artefact_price2 = NodePath("shelves/ShopPriceStand2")
 artefact_price3 = NodePath("shelves/ShopPriceStand3")
 artefact_price4 = NodePath("shelves/ShopPriceStand4")
+shop_cards = [NodePath("shelves/item_places/ShopItemCard1"), NodePath("shelves/item_places/ShopItemCard2"), NodePath("shelves/item_places/ShopItemCard3"), NodePath("shelves/item_places/ShopItemCard4")]
+tooltip = NodePath("Tooltip")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1078550184]
 position = Vector2(480, 270)
@@ -111,6 +115,20 @@ texture = ExtResource("5_fpbbi")
 position = Vector2(746, 108)
 texture = ExtResource("5_fpbbi")
 
+[node name="item_places" type="Node2D" parent="shelves" unique_id=76461448]
+
+[node name="ShopItemCard1" parent="shelves/item_places" unique_id=512592606 instance=ExtResource("12_47hci")]
+position = Vector2(668, 161)
+
+[node name="ShopItemCard2" parent="shelves/item_places" unique_id=1137835437 instance=ExtResource("12_47hci")]
+position = Vector2(812, 161)
+
+[node name="ShopItemCard3" parent="shelves/item_places" unique_id=243858632 instance=ExtResource("12_47hci")]
+position = Vector2(668, 57)
+
+[node name="ShopItemCard4" parent="shelves/item_places" unique_id=329344394 instance=ExtResource("12_47hci")]
+position = Vector2(812, 57)
+
 [node name="ShopPriceStand1" parent="shelves" unique_id=1261602745 instance=ExtResource("8_ht580")]
 position = Vector2(636, 190)
 
@@ -125,3 +143,6 @@ position = Vector2(780, 81)
 
 [node name="Shopkeep" parent="." unique_id=2032740279 instance=ExtResource("11_toxd1")]
 position = Vector2(317, 325)
+
+[node name="Tooltip" parent="." unique_id=1162525219 instance=ExtResource("13_hd80v")]
+position = Vector2(1028, 38)
