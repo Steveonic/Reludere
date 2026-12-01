@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dluyt6hcr51xb"]
+
+[ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="1_gbyb4"]
+[ext_resource type="Script" uid="uid://pmrywwlowbnq" path="res://scripts/tooltip.gd" id="1_xtq7u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lb6t8"]
+bg_color = Color(0, 0, 0.13725491, 0.627451)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[node name="Tooltip" type="Node2D" unique_id=1162525219 node_paths=PackedStringArray("panel", "name_label", "silly_label", "desc_label")]
+z_index = 100
+script = ExtResource("1_xtq7u")
+panel = NodePath("panel")
+name_label = NodePath("panel/VBoxContainer/Name")
+silly_label = NodePath("panel/VBoxContainer/Silly")
+desc_label = NodePath("panel/VBoxContainer/Desc")
+
+[node name="panel" type="PanelContainer" parent="." unique_id=431583197]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lb6t8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="panel" unique_id=256619586]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="RichTextLabel" parent="panel/VBoxContainer" unique_id=676524904]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_gbyb4")
+theme_override_fonts/italics_font = ExtResource("1_gbyb4")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Name"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="panel/VBoxContainer" unique_id=618881601]
+custom_minimum_size = Vector2(100, 2)
+layout_mode = 2
+color = Color(1, 1, 1, 0.42352942)
+
+[node name="Silly" type="RichTextLabel" parent="panel/VBoxContainer" unique_id=1641942072]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+theme_override_fonts/normal_font = ExtResource("1_gbyb4")
+theme_override_fonts/italics_font = ExtResource("1_gbyb4")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Silly
+"
+fit_content = true
+scroll_active = false
+
+[node name="ColorRect2" type="ColorRect" parent="panel/VBoxContainer" unique_id=1212871361]
+custom_minimum_size = Vector2(100, 2)
+layout_mode = 2
+color = Color(1, 1, 1, 0.42352942)
+
+[node name="Desc" type="RichTextLabel" parent="panel/VBoxContainer" unique_id=2100993350]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("1_gbyb4")
+theme_override_fonts/italics_font = ExtResource("1_gbyb4")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "Desc"
+fit_content = true
+scroll_active = false

@@ -14,38 +14,109 @@ extends Node2D
 @export var artefact_price3: Node2D;
 @export var artefact_price4: Node2D;
 
+@export var shop_cards: Array[Node2D] = []
+@export var ball_cards: Array[Node2D] = [];
+@export var tooltip : Tooltip;
+
+var hovered_card: ItemData = null;
 
 func _ready() -> void:
 	#set_obstacles_prices([1, 2, 3])
 	#randomize_shopkeeper_emotion();
-	pass
+	restock_shop();
+	restock_balls();
+	for card in shop_cards + ball_cards:
+		card.hovered.connect(_on_card_hovered);
+		card.unhovered.connect(_on_card_unhovered);
+
+
+func _process(delta: float) -> void:
+	if (tooltip.visible):
+		tooltip.position = get_local_mouse_position();
+		var mouse_pos : Vector2 = get_local_mouse_position();
+		var screen_size : Vector2 = get_viewport_rect().size;
+		var tooltip_size: Vector2 = tooltip.panel.size * tooltip.scale;
+		var offset := Vector2(12, 12);
+		var target_pos : Vector2 = mouse_pos + offset;
+	
+		if (target_pos.x + tooltip_size.x > screen_size.x):
+			target_pos.x = mouse_pos.x - tooltip_size.x - offset.x;
+		if (target_pos.y + tooltip_size.y > screen_size.y):
+			target_pos.y = mouse_pos.y - tooltip_size.y - offset.y;
+		tooltip.position = target_pos;
 
 
 func set_obstacles_prices(prices: Array[int]) -> void:
-	assert(prices.size() == 3, "Expected array size of 3, got %d" % prices.size())
-	obstacles_price1.set_price(prices[0])
-	obstacles_price2.set_price(prices[1])
-	obstacles_price3.set_price(prices[2])
+	assert(prices.size() == 3, "Expected array size of 3, got %d" % prices.size());
+	obstacles_price1.set_price(prices[0]);
+	obstacles_price2.set_price(prices[1]);
+	obstacles_price3.set_price(prices[2]);
 
 
 func set_ball_prices(prices: Array[int]) -> void:
-	assert(prices.size() == 3, "Expected array size of 3, got %d" % prices.size())
-	ball_price1.set_price(prices[0])
-	ball_price2.set_price(prices[1])
-	ball_price3.set_price(prices[2])
+	assert(prices.size() == 3, "Expected array size of 3, got %d" % prices.size());
+	ball_price1.set_price(prices[0]);
+	ball_price2.set_price(prices[1]);
+	ball_price3.set_price(prices[2]);
 
 
 func set_artefact_prices(prices: Array[int]) -> void:
-	assert(prices.size() == 4, "Expected array size of 4, got %d" % prices.size())
-	artefact_price1.set_price(prices[0])
-	artefact_price2.set_price(prices[1])
-	artefact_price3.set_price(prices[2])
-	artefact_price4.set_price(prices[3])
+	assert(prices.size() == 4, "Expected array size of 4, got %d" % prices.size());
+	artefact_price1.set_price(prices[0]);
+	artefact_price2.set_price(prices[1]);
+	artefact_price3.set_price(prices[2]);
+	artefact_price4.set_price(prices[3]);
 
 
 func get_shopkeep() -> Node2D:
 	return shopkeep;
 
 
-func randomize_shopkeeper_emotion() -> void:
+func randomize_shopkeeper_emotion():
 	get_shopkeep().set_random_expression();
+
+
+func restock_shop():
+	var available_items : Array[ItemData] = ItemDatabase.items.duplicate();
+	available_items.shuffle();
+	var prices : Array[int];
+	
+	for card in shop_cards:
+		if (available_items.is_empty()):
+			card.visible = false;
+			continue;
+			
+		card.visible = true;
+		var chosen_item: ItemData = available_items.pop_back();
+		card.item_data = chosen_item;
+		prices.push_back(card.item_data.get_price());
+	set_artefact_prices(prices);
+
+
+func restock_balls() -> void:
+	var available_balls: Array[ItemData] = ItemDatabase.balls.duplicate();
+	available_balls.shuffle();
+	var prices: Array[int] = [];
+	
+	for card in ball_cards:
+		if (available_balls.is_empty()):
+			card.visible = false;
+			continue;
+			
+		card.visible = true;
+		var chosen_ball: ItemData = available_balls.pop_back();
+		card.item_data = chosen_ball;
+		prices.push_back(chosen_ball.get_price());
+		
+	set_ball_prices(prices);
+
+
+func _on_card_hovered(item : ItemData) -> void:
+	hovered_card = item;
+	tooltip.set_item(item);
+
+
+func _on_card_unhovered(item : ItemData) -> void:
+	if (hovered_card == item):
+		hovered_card = null; 	
+		tooltip.visible = false;

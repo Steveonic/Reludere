@@ -1,0 +1,163 @@
+[
+  {
+    "id": "2nd_place",
+    "name": "2nd Place Medal",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/2nd_place.png",
+    "silly": "My destiny, huh?",
+    "description": "desc"
+  },
+  {
+    "id": "bagel",
+    "name": "Bagel",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/bagel.png",
+    "silly": "Expected something? That's just a bagel.",
+    "description": "desc"
+  },
+  {
+    "id": "balloon_dog",
+    "name": "Balloon Dog",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/ballon_dog.png",
+    "silly": "Does it bark?",
+    "description": "desc"
+  },
+  {
+    "id": "bone",
+    "name": "Bone",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/bone.png",
+    "silly": "Better not to question from who it is.",
+    "description": "desc"
+  },
+  {
+    "id": "broken_record",
+    "name": "Broken Record",
+    "rarity": "LEGENDARY",
+    "sprite": "res://assets/sprites/shop/items/broken_record.png",
+    "silly": "3 whole hours of noise music.",
+    "description": "desc"
+  },
+  {
+    "id": "divorce_papers",
+    "name": "Divorce Papers",
+    "rarity": "LEGENDARY",
+    "sprite": "res://assets/sprites/shop/items/divorce_papers.png",
+    "silly": "Not sure how it got here.",
+    "description": "desc"
+  },
+  {
+    "id": "goose",
+    "name": "Goose",
+    "rarity": "LEGENDARY",
+    "sprite": "res://assets/sprites/shop/items/goose.png",
+    "silly": "HONK!",
+    "description": "desc"
+  },
+  {
+    "id": "hungry_wurm",
+    "name": "Hungry Wurm",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/hungry_wurm.png",
+    "silly": "Magestic creature.",
+    "description": "desc"
+  },
+  {
+    "id": "mark_of_approval",
+    "name": "Mark of Approval",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/mark_of_approval.png",
+    "silly": "Good Job!",
+    "description": "desc"
+  },
+  {
+    "id": "no_no_more",
+    "name": "No! No More!",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/no_no_more.png",
+    "silly": "I can't stand it!",
+    "description": "desc"
+  },
+  {
+    "id": "old_crown",
+    "name": "Old Crown",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/old_crown.png",
+    "silly": "Probably fake.",
+    "description": "desc"
+  },
+  {
+    "id": "paper_star",
+    "name": "Paper Star",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/paper_star.png",
+    "silly": "Fly me to the moon...",
+    "description": "desc"
+  },
+  {
+    "id": "party_hat",
+    "name": "Party Hat",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/party_hat.png",
+    "silly": "Let's get this party started!",
+    "description": "desc"
+  },
+  {
+    "id": "rabbit_foot",
+    "name": "Rabbit's Foot",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/rabbit_foot.png",
+    "silly": "Guarantied magic effect.",
+    "description": "desc"
+  },
+  {
+    "id": "record",
+    "name": "Vinyl Record",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/record.png",
+    "silly": "Ever heard of 0n15xjstlm?",
+    "description": "desc"
+  },
+  {
+    "id": "silver_ring",
+    "name": "Silver Ring",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/silver_ring.png",
+    "silly": "Belonged to a man a long time ago. Now does not. That's how owning works.",
+    "description": "desc"
+  },
+  {
+    "id": "unknown_animal_plush",
+    "name": "Unknown Animal Plush",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/unknown_animal_plush.png",
+    "silly": "I... I really do not know what it is.",
+    "description": "desc"
+  },
+  {
+    "id": "water_bottle",
+    "name": "Water Bottle",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/water_bottle.png",
+    "silly": "Stay hydrated.",
+    "description": "desc"
+  },
+  {
+    "id": "weird_crystal",
+    "name": "Weird Crystal",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/weird_crystal.png",
+    "silly": "1.76 MHz resonance.",
+    "description": "desc"
+  },
+  {
+    "id": "wing",
+    "name": "Wing",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/items/wing.png",
+    "silly": "Feel free as a...",
+    "description": "desc"
+  }
+]
+
