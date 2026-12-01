@@ -1,22 +1,26 @@
 extends Node
 
-var items: Array[ItemData] = []
-var items_by_id: Dictionary = {}
+var items: Array[ItemData] = [];
+var items_by_id: Dictionary = {};
+
+var balls: Array[ItemData] = [];
+var balls_by_id: Dictionary = {};
 
 func _ready() -> void:
-	_load_items_from_json("res://data/items.json");
+	items = _load_from_json("res://data/items.json", items_by_id);
+	balls = _load_from_json("res://data/balls.json", balls_by_id);
 
-
-func _load_items_from_json(path: String) -> void:
+func _load_from_json(path: String, id_dict: Dictionary) -> Array[ItemData]:
+	var result: Array[ItemData] = [];
 	var file = FileAccess.open(path, FileAccess.READ);
 	if (not file):
-		push_error("Could not open items file: " + path);
-		return;
+		push_error("Could not open file: " + path);
+		return result;
 		
 	var parsed = JSON.parse_string(file.get_as_text());
 	if (typeof(parsed) != TYPE_ARRAY):
 		push_error("Invalid JSON format in: " + path);
-		return;
+		return result;
 		
 	for entry in parsed:
 		var item = ItemData.new();
@@ -31,5 +35,7 @@ func _load_items_from_json(path: String) -> void:
 		if (ResourceLoader.exists(sprite_path)):
 			item.sprite = load(sprite_path);
 			
-		items.append(item);
-		items_by_id[entry.get("id", item.name)] = item;
+		result.append(item);
+		id_dict[entry.get("id", item.name)] = item;
+		
+	return result;

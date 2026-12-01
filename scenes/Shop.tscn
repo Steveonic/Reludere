@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cquv1k1ouhaim" path="res://scenes/objects/shop_item_card.tscn" id="12_47hci"]
 [ext_resource type="PackedScene" uid="uid://dluyt6hcr51xb" path="res://scenes/objects/tooltip.tscn" id="13_hd80v"]
 
-[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4", "shop_cards", "tooltip")]
+[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4", "shop_cards", "ball_cards", "tooltip")]
 script = ExtResource("1_eo1la")
 shopkeep = NodePath("Shopkeep")
 obstacles_price1 = NodePath("crates/ShopPriceTag1")
@@ -28,6 +28,7 @@ artefact_price2 = NodePath("shelves/ShopPriceStand2")
 artefact_price3 = NodePath("shelves/ShopPriceStand3")
 artefact_price4 = NodePath("shelves/ShopPriceStand4")
 shop_cards = [NodePath("shelves/item_places/ShopItemCard1"), NodePath("shelves/item_places/ShopItemCard2"), NodePath("shelves/item_places/ShopItemCard3"), NodePath("shelves/item_places/ShopItemCard4")]
+ball_cards = [NodePath("crates/ball_places/ShopBallCard1"), NodePath("crates/ball_places/ShopBallCard2"), NodePath("crates/ball_places/ShopBallCard3")]
 tooltip = NodePath("Tooltip")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1078550184]
@@ -57,10 +58,10 @@ position = Vector2(716, 484)
 texture = ExtResource("3_yltc6")
 
 [node name="BallKnowledge" parent="crates" unique_id=415137621 instance=ExtResource("6_fpbbi")]
-offset_left = 882.99994
-offset_top = 344.0
-offset_right = 882.99994
-offset_bottom = 344.0
+offset_left = 892.99994
+offset_top = 322.99997
+offset_right = 892.99994
+offset_bottom = 322.99997
 scale = Vector2(1.5600001, 1.5600001)
 
 [node name="ShopPriceTag1" parent="crates" unique_id=1070029844 instance=ExtResource("5_m0qts")]
@@ -81,15 +82,18 @@ position = Vector2(696, 481)
 [node name="ShopPriceTag6" parent="crates" unique_id=750449358 instance=ExtResource("5_m0qts")]
 position = Vector2(808, 481)
 
-[node name="shelves" type="Node2D" parent="." unique_id=53597586]
+[node name="ball_places" type="Node2D" parent="crates" unique_id=1464466016]
 
-[node name="TransitionSign1" parent="shelves" unique_id=864514202 instance=ExtResource("6_skkvx")]
-offset_left = 878.0
-offset_top = 255.0
-offset_right = 878.0
-offset_bottom = 255.0
-transition_scene = "balls_deck"
-label_text = "NEXT"
+[node name="ShopBallCard1" parent="crates/ball_places" unique_id=512592606 instance=ExtResource("12_47hci")]
+position = Vector2(602, 413)
+
+[node name="ShopBallCard2" parent="crates/ball_places" unique_id=1460725896 instance=ExtResource("12_47hci")]
+position = Vector2(718, 413)
+
+[node name="ShopBallCard3" parent="crates/ball_places" unique_id=531597537 instance=ExtResource("12_47hci")]
+position = Vector2(832, 413)
+
+[node name="shelves" type="Node2D" parent="." unique_id=53597586]
 
 [node name="TransitionSign2" parent="shelves" unique_id=2101322574 instance=ExtResource("6_skkvx")]
 offset_left = 646.0
@@ -117,7 +121,7 @@ texture = ExtResource("5_fpbbi")
 
 [node name="item_places" type="Node2D" parent="shelves" unique_id=76461448]
 
-[node name="ShopItemCard1" parent="shelves/item_places" unique_id=512592606 instance=ExtResource("12_47hci")]
+[node name="ShopItemCard1" parent="shelves/item_places" unique_id=529952939 instance=ExtResource("12_47hci")]
 position = Vector2(668, 161)
 
 [node name="ShopItemCard2" parent="shelves/item_places" unique_id=1137835437 instance=ExtResource("12_47hci")]

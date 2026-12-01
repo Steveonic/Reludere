@@ -100,7 +100,7 @@
     "name": "Party Hat",
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/party_hat.png",
-    "silly": "Let's get this paerty started!",
+    "silly": "Let's get this party started!",
     "description": "desc"
   },
   {
