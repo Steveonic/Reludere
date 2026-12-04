@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b2bp7knlj3v0" path="res://scenes/objects/transition_sign.tscn" id="6_skkvx"]
 [ext_resource type="PackedScene" uid="uid://cb8f6jl3afnid" path="res://scenes/objects/shop_price_stand.tscn" id="8_ht580"]
 [ext_resource type="PackedScene" uid="uid://i4mc40j3wt4u" path="res://scenes/objects/shopkeep.tscn" id="11_toxd1"]
+[ext_resource type="PackedScene" uid="uid://lw4vyh74oxpf" path="res://scenes/objects/curtains.tscn" id="12_47hci"]
 [ext_resource type="PackedScene" uid="uid://cquv1k1ouhaim" path="res://scenes/objects/shop_item_card.tscn" id="12_47hci"]
 [ext_resource type="PackedScene" uid="uid://dluyt6hcr51xb" path="res://scenes/objects/tooltip.tscn" id="13_hd80v"]
 
@@ -148,5 +149,8 @@ position = Vector2(780, 81)
 [node name="Shopkeep" parent="." unique_id=2032740279 instance=ExtResource("11_toxd1")]
 position = Vector2(317, 325)
 
+[node name="Curtains" parent="." unique_id=1277515659 instance=ExtResource("12_47hci")]
+position = Vector2(485, 317)
+frame_progress = 0.84948957
 [node name="Tooltip" parent="." unique_id=1162525219 instance=ExtResource("13_hd80v")]
 position = Vector2(1028, 38)
