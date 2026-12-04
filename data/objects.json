@@ -1,0 +1,27 @@
+[
+  {
+    "id": "pin",
+    "name": "Pin",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/arena/pin.png",
+    "silly": "No Fun Intended",
+    "description": "Pushes balls and gives points."
+  },
+  {
+    "id": "bumper",
+    "name": "Bumper",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/arena/bumper.png",
+    "silly": "No Fun Intended",
+    "description": "Pushes balls and gives points."
+  },
+  {
+    "id": "flipper",
+    "name": "Flipper",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/arena/flipper.png",
+    "silly": "No Fun Intended",
+    "description": "Launches balls and gives points."
+  }
+]
+

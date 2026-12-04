@@ -1,38 +1,20 @@
 [gd_scene format=3 uid="uid://deyk1w55ebyrw"]
 
-[ext_resource type="Script" uid="uid://daestc5phxyx8" path="res://scripts/shop.gd" id="1_1ecwj"]
+[ext_resource type="Script" uid="uid://d3ry7gt5co0us" path="res://scripts/shop_entrance.gd" id="1_p2fhk"]
 [ext_resource type="Texture2D" uid="uid://81ni5niijurq" path="res://assets/sprites/shop/shop_background.png" id="2_lfyys"]
 [ext_resource type="Texture2D" uid="uid://cw8tsk6mx6t4v" path="res://assets/sprites/shop/shop_palletes.png" id="3_71vwd"]
 [ext_resource type="Texture2D" uid="uid://cseru0gioqqvr" path="res://assets/sprites/shop/shop_crate.png" id="4_rl8bv"]
-[ext_resource type="PackedScene" uid="uid://y8tsviwicc1t" path="res://scenes/objects/ball_knowledge.tscn" id="5_fao6a"]
-[ext_resource type="PackedScene" uid="uid://c4oe0enhde2ga" path="res://scenes/objects/shop_price_tag.tscn" id="6_5uda4"]
-[ext_resource type="PackedScene" uid="uid://cquv1k1ouhaim" path="res://scenes/objects/shop_item_card.tscn" id="7_elt8t"]
-[ext_resource type="PackedScene" uid="uid://b2bp7knlj3v0" path="res://scenes/objects/transition_sign.tscn" id="8_7a17w"]
 [ext_resource type="Texture2D" uid="uid://b07xcm3g53vtu" path="res://assets/sprites/shop/shop_rope.png" id="9_mnrdl"]
+[ext_resource type="PackedScene" uid="uid://dmyum05256ham" path="res://scenes/objects/bat.tscn" id="10_dxwvi"]
 [ext_resource type="Texture2D" uid="uid://cbfjhbjpc1vv1" path="res://assets/sprites/shop/shop_shelf.png" id="10_ugf8i"]
-[ext_resource type="PackedScene" uid="uid://cb8f6jl3afnid" path="res://scenes/objects/shop_price_stand.tscn" id="11_kw168"]
 [ext_resource type="PackedScene" uid="uid://i4mc40j3wt4u" path="res://scenes/objects/shopkeep.tscn" id="12_6nsxg"]
+[ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="12_iy0av"]
 [ext_resource type="PackedScene" uid="uid://dluyt6hcr51xb" path="res://scenes/objects/tooltip.tscn" id="13_wbgt4"]
 [ext_resource type="PackedScene" uid="uid://lw4vyh74oxpf" path="res://scenes/objects/curtains.tscn" id="14_oge10"]
 [ext_resource type="PackedScene" uid="uid://m2778jt0bwv0" path="res://scenes/objects/textbox.tscn" id="15_m5tfv"]
 
-[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4", "shop_cards", "ball_cards", "tooltip", "textbox")]
-script = ExtResource("1_1ecwj")
-shopkeep = NodePath("Shopkeep")
-obstacles_price1 = NodePath("crates/ShopPriceTag1")
-obstacles_price2 = NodePath("crates/ShopPriceTag2")
-obstacles_price3 = NodePath("crates/ShopPriceTag3")
-ball_price1 = NodePath("crates/ShopPriceTag4")
-ball_price2 = NodePath("crates/ShopPriceTag5")
-ball_price3 = NodePath("crates/ShopPriceTag6")
-artefact_price1 = NodePath("shelves/ShopPriceStand1")
-artefact_price2 = NodePath("shelves/ShopPriceStand2")
-artefact_price3 = NodePath("shelves/ShopPriceStand3")
-artefact_price4 = NodePath("shelves/ShopPriceStand4")
-shop_cards = [NodePath("shelves/item_places/ShopItemCard1"), NodePath("shelves/item_places/ShopItemCard2"), NodePath("shelves/item_places/ShopItemCard3"), NodePath("shelves/item_places/ShopItemCard4")]
-ball_cards = [NodePath("crates/ball_places/ShopBallCard1"), NodePath("crates/ball_places/ShopBallCard2"), NodePath("crates/ball_places/ShopBallCard3")]
-tooltip = NodePath("Tooltip")
-textbox = NodePath("Textbox")
+[node name="Shop" type="Node2D" unique_id=705040362]
+script = ExtResource("1_p2fhk")
 
 [node name="background" type="Sprite2D" parent="." unique_id=1078550184]
 position = Vector2(480, 270)
@@ -60,51 +42,7 @@ texture = ExtResource("4_rl8bv")
 position = Vector2(716, 484)
 texture = ExtResource("4_rl8bv")
 
-[node name="BallKnowledge" parent="crates" unique_id=415137621 instance=ExtResource("5_fao6a")]
-offset_left = 892.99994
-offset_top = 322.99997
-offset_right = 892.99994
-offset_bottom = 322.99997
-scale = Vector2(1.5600001, 1.5600001)
-
-[node name="ShopPriceTag1" parent="crates" unique_id=1070029844 instance=ExtResource("6_5uda4")]
-position = Vector2(184, 481)
-
-[node name="ShopPriceTag2" parent="crates" unique_id=1558065035 instance=ExtResource("6_5uda4")]
-position = Vector2(296, 481)
-
-[node name="ShopPriceTag3" parent="crates" unique_id=1779704836 instance=ExtResource("6_5uda4")]
-position = Vector2(408, 481)
-
-[node name="ShopPriceTag4" parent="crates" unique_id=191672852 instance=ExtResource("6_5uda4")]
-position = Vector2(584, 481)
-
-[node name="ShopPriceTag5" parent="crates" unique_id=249255010 instance=ExtResource("6_5uda4")]
-position = Vector2(696, 481)
-
-[node name="ShopPriceTag6" parent="crates" unique_id=750449358 instance=ExtResource("6_5uda4")]
-position = Vector2(808, 481)
-
-[node name="ball_places" type="Node2D" parent="crates" unique_id=1464466016]
-
-[node name="ShopBallCard1" parent="crates/ball_places" unique_id=512592606 instance=ExtResource("7_elt8t")]
-position = Vector2(602, 413)
-
-[node name="ShopBallCard2" parent="crates/ball_places" unique_id=1460725896 instance=ExtResource("7_elt8t")]
-position = Vector2(718, 413)
-
-[node name="ShopBallCard3" parent="crates/ball_places" unique_id=531597537 instance=ExtResource("7_elt8t")]
-position = Vector2(832, 413)
-
 [node name="shelves" type="Node2D" parent="." unique_id=53597586]
-
-[node name="TransitionSign2" parent="shelves" unique_id=2101322574 instance=ExtResource("8_7a17w")]
-offset_left = 646.0
-offset_top = 255.0
-offset_right = 646.0
-offset_bottom = 255.0
-transition_scene = "balls_deck"
-label_text = "ARENA"
 
 [node name="ropeL" type="Sprite2D" parent="shelves" unique_id=1194027535]
 position = Vector2(626, 113)
@@ -122,48 +60,43 @@ texture = ExtResource("10_ugf8i")
 position = Vector2(746, 108)
 texture = ExtResource("10_ugf8i")
 
-[node name="item_places" type="Node2D" parent="shelves" unique_id=76461448]
-
-[node name="ShopItemCard1" parent="shelves/item_places" unique_id=529952939 instance=ExtResource("7_elt8t")]
-position = Vector2(668, 161)
-
-[node name="ShopItemCard2" parent="shelves/item_places" unique_id=1137835437 instance=ExtResource("7_elt8t")]
-position = Vector2(812, 161)
-
-[node name="ShopItemCard3" parent="shelves/item_places" unique_id=243858632 instance=ExtResource("7_elt8t")]
-position = Vector2(668, 57)
-
-[node name="ShopItemCard4" parent="shelves/item_places" unique_id=329344394 instance=ExtResource("7_elt8t")]
-position = Vector2(812, 57)
-
-[node name="ShopPriceStand1" parent="shelves" unique_id=1261602745 instance=ExtResource("11_kw168")]
-position = Vector2(636, 190)
-
-[node name="ShopPriceStand2" parent="shelves" unique_id=1464783936 instance=ExtResource("11_kw168")]
-position = Vector2(780, 190)
-
-[node name="ShopPriceStand3" parent="shelves" unique_id=1178448026 instance=ExtResource("11_kw168")]
-position = Vector2(636, 81)
-
-[node name="ShopPriceStand4" parent="shelves" unique_id=866764713 instance=ExtResource("11_kw168")]
-position = Vector2(780, 81)
-
 [node name="Shopkeep" parent="." unique_id=2032740279 instance=ExtResource("12_6nsxg")]
 position = Vector2(317, 325)
 
 [node name="Tooltip" parent="." unique_id=1162525219 instance=ExtResource("13_wbgt4")]
 position = Vector2(1028, 38)
 
-[node name="Curtains" parent="." unique_id=1277515659 instance=ExtResource("14_oge10")]
-position = Vector2(479, 318)
-
 [node name="Textbox" parent="." unique_id=1887623372 instance=ExtResource("15_m5tfv")]
 visible = false
 position = Vector2(378, 9)
 symbol_delay = 0.08
 
-[node name="Timer" type="Timer" parent="." unique_id=2047287442]
-wait_time = 8.0
-autostart = true
+[node name="Bat" parent="." unique_id=1008620672 instance=ExtResource("10_dxwvi")]
+offset_left = 332.0
+offset_top = 428.0
+offset_right = 332.0
+offset_bottom = 428.0
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Curtains" parent="." unique_id=1277515659 instance=ExtResource("14_oge10")]
+position = Vector2(479, 318)
+animation = &"open"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1949429714]
+offset_left = 379.0
+offset_top = 488.0
+offset_right = 551.0
+offset_bottom = 528.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1649559513]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("12_iy0av")
+text = "Press Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+
+[node name="timer_speech" type="Timer" parent="." unique_id=1564589799]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="timer_speech" to="." method="_on_timer_speech_timeout"]

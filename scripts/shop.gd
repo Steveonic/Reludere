@@ -16,6 +16,7 @@ extends Node2D
 
 @export var shop_cards: Array[Node2D] = []
 @export var ball_cards: Array[Node2D] = [];
+@export var object_cards: Array[Node2D] = [];
 @export var tooltip : Tooltip;
 @export var textbox : Node2D;
 
@@ -26,8 +27,9 @@ func _ready() -> void:
 	#randomize_shopkeeper_emotion();
 	restock_shop();
 	restock_balls();
+	restock_objects();
 	$Curtains.play("open");
-	for card in shop_cards + ball_cards:
+	for card in shop_cards + ball_cards + object_cards:
 		card.hovered.connect(_on_card_hovered);
 		card.unhovered.connect(_on_card_unhovered);
 
@@ -131,6 +133,24 @@ func restock_balls() -> void:
 	set_ball_prices(prices);
 
 
+func restock_objects() -> void:
+	var available_objects: Array[ItemData] = ItemDatabase.objects;
+	var prices: Array[int] = [];
+	
+	for i in range(object_cards.size()):
+		var card := object_cards[i];
+		if (i >= available_objects.size()):
+			card.visible = false;
+			continue;
+			
+		card.visible = true;
+		var chosen_object: ItemData = available_objects[i];
+		card.item_data = chosen_object;
+		prices.push_back(chosen_object.get_price());
+		
+	set_obstacles_prices(prices);
+
+
 func _on_card_hovered(item : ItemData) -> void:
 	hovered_card = item;
 	tooltip.set_item(item);
@@ -142,6 +162,6 @@ func _on_card_unhovered(item : ItemData) -> void:
 		tooltip.visible = false;
 
 
-func _on_timer_timeout() -> void:
-	emote_on_buy();
+#func _on_timer_timeout() -> void:
+	#emote_on_buy();
 	#$Textbox.say("Take the bat. Show me your guts.");

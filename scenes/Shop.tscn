@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://lw4vyh74oxpf" path="res://scenes/objects/curtains.tscn" id="14_abjrc"]
 [ext_resource type="PackedScene" uid="uid://m2778jt0bwv0" path="res://scenes/objects/textbox.tscn" id="15_jccym"]
 
-[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4", "shop_cards", "ball_cards", "tooltip", "textbox")]
+[node name="Shop" type="Node2D" unique_id=705040362 node_paths=PackedStringArray("shopkeep", "obstacles_price1", "obstacles_price2", "obstacles_price3", "ball_price1", "ball_price2", "ball_price3", "artefact_price1", "artefact_price2", "artefact_price3", "artefact_price4", "shop_cards", "ball_cards", "object_cards", "tooltip", "textbox")]
 script = ExtResource("1_eo1la")
 shopkeep = NodePath("Shopkeep")
 obstacles_price1 = NodePath("crates/ShopPriceTag1")
@@ -31,6 +31,7 @@ artefact_price3 = NodePath("shelves/ShopPriceStand3")
 artefact_price4 = NodePath("shelves/ShopPriceStand4")
 shop_cards = [NodePath("shelves/item_places/ShopItemCard1"), NodePath("shelves/item_places/ShopItemCard2"), NodePath("shelves/item_places/ShopItemCard3"), NodePath("shelves/item_places/ShopItemCard4")]
 ball_cards = [NodePath("crates/ball_places/ShopBallCard1"), NodePath("crates/ball_places/ShopBallCard2"), NodePath("crates/ball_places/ShopBallCard3")]
+object_cards = [NodePath("crates/ball_places/ShopObjectCard1"), NodePath("crates/ball_places/ShopObjectCard2"), NodePath("crates/ball_places/ShopObjectCard3")]
 tooltip = NodePath("Tooltip")
 textbox = NodePath("Textbox")
 
@@ -95,6 +96,15 @@ position = Vector2(718, 413)
 
 [node name="ShopBallCard3" parent="crates/ball_places" unique_id=531597537 instance=ExtResource("12_47hci")]
 position = Vector2(832, 413)
+
+[node name="ShopObjectCard1" parent="crates/ball_places" unique_id=331732184 instance=ExtResource("12_47hci")]
+position = Vector2(194, 413)
+
+[node name="ShopObjectCard2" parent="crates/ball_places" unique_id=797765251 instance=ExtResource("12_47hci")]
+position = Vector2(310, 413)
+
+[node name="ShopObjectCard3" parent="crates/ball_places" unique_id=1233487008 instance=ExtResource("12_47hci")]
+position = Vector2(424, 413)
 
 [node name="shelves" type="Node2D" parent="." unique_id=53597586]
 
@@ -161,9 +171,3 @@ position = Vector2(479, 318)
 visible = false
 position = Vector2(378, 9)
 symbol_delay = 0.08
-
-[node name="Timer" type="Timer" parent="." unique_id=2047287442]
-wait_time = 8.0
-autostart = true
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
