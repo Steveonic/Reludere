@@ -7,6 +7,7 @@ extends Node2D
 @export var timer_disappear : Timer;
 
 @onready var symbol_queue : String;
+@onready var voice_blip : = $VoiceBlip/RandomPitchPlayer;
 
 
 func clear():
@@ -30,6 +31,7 @@ func append(message : String):
 func _on_timer_timeout() -> void:
 	if (!symbol_queue.is_empty()):
 		text.add_text(symbol_queue[0]);
+		if (symbol_queue[0] not in [' ', '.', ',', '?', '!']): voice_blip.play();
 		symbol_queue = symbol_queue.erase(0);
 	else:
 		timer_say.stop();

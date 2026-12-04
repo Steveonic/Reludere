@@ -3,6 +3,7 @@ extends Node
 
 @export var sprite : Sprite2D;
 @export var area : Area2D;
+@export var sound: AudioStream;
 
 @export_group("3D Hover")
 @export var max_tilt : float = 20.0;
@@ -15,6 +16,7 @@ var is_hovered : bool = false;
 var target_rot : Vector2 = Vector2.ZERO;
 var time : float = 0.0;
 var base_scale : Vector2 = Vector2.ONE;
+var _audio_player : AudioStreamPlayer;
 
 
 func _ready():
@@ -22,6 +24,12 @@ func _ready():
 	area.mouse_entered.connect(_on_mouse_entered);
 	area.mouse_exited.connect(_on_mouse_exited);
 	time = randf() * 10.0;
+	if (sound):
+		_audio_player = AudioStreamPlayer.new();
+		_audio_player.stream = sound;
+		_audio_player.volume_linear = 0.2;
+		add_child(_audio_player);
+
 
 
 func _process(delta: float):
@@ -53,6 +61,8 @@ func _process(delta: float):
 
 func _on_mouse_entered():
 	is_hovered = true;
+	if (_audio_player): 
+		_audio_player.play();
 	if (get_parent() is CanvasItem):
 		get_parent().z_index = 10;
 	if (sprite and sprite.material is ShaderMaterial):

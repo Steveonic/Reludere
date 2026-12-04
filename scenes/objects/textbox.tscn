@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bdikvpal4cpqs" path="res://scripts/textbox.gd" id="1_hexgp"]
 [ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="1_jcgpn"]
+[ext_resource type="AudioStream" uid="uid://c2jl6wn7muttj" path="res://assets/audio/sfx/voice_blip.wav" id="3_6grvg"]
+[ext_resource type="Script" uid="uid://dra05jo3sywke" path="res://scripts/audio_pitcher.gd" id="4_ocn0a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lb6t8"]
 bg_color = Color(0.13333334, 0.1254902, 0.20392157, 0.79607844)
@@ -39,6 +41,16 @@ wait_time = 0.05
 
 [node name="timer_disappear" type="Timer" parent="." unique_id=1490621406]
 wait_time = 3.0
+
+[node name="VoiceBlip" type="AudioStreamPlayer2D" parent="." unique_id=1060788183]
+position = Vector2(17, 135)
+stream = ExtResource("3_6grvg")
+volume_db = -10.692
+
+[node name="RandomPitchPlayer" type="Node" parent="VoiceBlip" unique_id=1332965491 node_paths=PackedStringArray("audio_player")]
+script = ExtResource("4_ocn0a")
+audio_player = NodePath("..")
+metadata/_custom_type_script = "uid://dra05jo3sywke"
 
 [connection signal="timeout" from="timer_say" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="timer_disappear" to="." method="_on_timer_disappear_timeout"]

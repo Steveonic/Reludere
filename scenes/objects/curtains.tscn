@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1d0uc1wcnd7j" path="res://assets/sprites/shop/curtains/curtains-sheet.png" id="1_0f6fn"]
 [ext_resource type="Script" uid="uid://dofxmt6lkd3gs" path="res://scripts/curtains.gd" id="2_nukwi"]
+[ext_resource type="AudioStream" uid="uid://bfx04o0pdvk5v" path="res://assets/audio/sfx/curtains.mp3" id="3_nukwi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1uxrj"]
 atlas = ExtResource("1_0f6fn")
@@ -115,6 +116,12 @@ animations = [{
 }]
 
 [node name="Curtains" type="AnimatedSprite2D" unique_id=1277515659]
+z_index = 1000
 sprite_frames = SubResource("SpriteFrames_lb6t8")
 animation = &"close"
 script = ExtResource("2_nukwi")
+
+[node name="Curtains" type="AudioStreamPlayer2D" parent="." unique_id=1095266910]
+position = Vector2(53, 32)
+stream = ExtResource("3_nukwi")
+volume_db = -10.0

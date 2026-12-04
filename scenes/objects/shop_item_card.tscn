@@ -5,6 +5,8 @@
 [ext_resource type="Shader" uid="uid://btj3kqu5k3g3b" path="res://shaders/simple_glow.gdshader" id="2_ef5nc"]
 [ext_resource type="Script" uid="uid://ddigd2mc40f7w" path="res://scripts/hover3d_component.gd" id="3_ef5nc"]
 [ext_resource type="Texture2D" uid="uid://big48711qmhpd" path="res://assets/sprites/shop/items/ballon_dog.png" id="4_ef5nc"]
+[ext_resource type="AudioStream" uid="uid://dr51frupruybo" path="res://assets/audio/sfx/pick.ogg" id="6_yucht"]
+[ext_resource type="AudioStream" uid="uid://bvf24wibwtq5l" path="res://assets/audio/sfx/buy.ogg" id="7_ln64q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ef5nc"]
 resource_local_to_scene = true
@@ -36,6 +38,7 @@ sprite = NodePath("CanvasGroup/sprite")
 script = ExtResource("3_ef5nc")
 sprite = NodePath("../CanvasGroup/sprite")
 area = NodePath("../area")
+sound = ExtResource("6_yucht")
 metadata/_custom_type_script = "uid://ddigd2mc40f7w"
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1027904585]
@@ -50,5 +53,11 @@ texture = ExtResource("4_ef5nc")
 [node name="collision" type="CollisionShape2D" parent="area" unique_id=130097882]
 shape = SubResource("RectangleShape2D_lb6t8")
 
+[node name="Buy" type="AudioStreamPlayer2D" parent="." unique_id=1711017309]
+position = Vector2(9, 82)
+stream = ExtResource("7_ln64q")
+volume_db = -20.0
+
+[connection signal="input_event" from="area" to="." method="_on_area_input_event"]
 [connection signal="mouse_entered" from="area" to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="area" to="." method="_on_mouse_exited"]

@@ -76,6 +76,7 @@ offset_left = 332.0
 offset_top = 428.0
 offset_right = 332.0
 offset_bottom = 428.0
+scene = "Shop"
 
 [node name="Curtains" parent="." unique_id=1277515659 instance=ExtResource("14_oge10")]
 position = Vector2(479, 318)
