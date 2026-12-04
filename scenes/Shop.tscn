@@ -160,6 +160,9 @@ position = Vector2(780, 81)
 
 [node name="Shopkeep" parent="." unique_id=2032740279 instance=ExtResource("11_toxd1")]
 position = Vector2(317, 325)
+current_eyes = 2
+current_mouth = 3
+current_hands = 3
 
 [node name="Tooltip" parent="." unique_id=1162525219 instance=ExtResource("13_hd80v")]
 position = Vector2(1028, 38)

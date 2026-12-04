@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://nf0gj7gwwo8d"]
+
+[ext_resource type="Script" uid="uid://bnyo5hruwrulc" path="res://scripts/shop_finish.gd" id="1_fgnxd"]
+[ext_resource type="Texture2D" uid="uid://81ni5niijurq" path="res://assets/sprites/shop/shop_background.png" id="2_vanom"]
+[ext_resource type="Texture2D" uid="uid://cw8tsk6mx6t4v" path="res://assets/sprites/shop/shop_palletes.png" id="3_a0h4c"]
+[ext_resource type="Texture2D" uid="uid://cseru0gioqqvr" path="res://assets/sprites/shop/shop_crate.png" id="4_xxwh2"]
+[ext_resource type="Texture2D" uid="uid://b07xcm3g53vtu" path="res://assets/sprites/shop/shop_rope.png" id="9_joeic"]
+[ext_resource type="Texture2D" uid="uid://cbfjhbjpc1vv1" path="res://assets/sprites/shop/shop_shelf.png" id="10_4m8xs"]
+[ext_resource type="PackedScene" uid="uid://dker82wnaas27" path="res://scenes/objects/prize.tscn" id="10_xf6dy"]
+[ext_resource type="PackedScene" uid="uid://i4mc40j3wt4u" path="res://scenes/objects/shopkeep.tscn" id="12_hwkp1"]
+[ext_resource type="PackedScene" uid="uid://dluyt6hcr51xb" path="res://scenes/objects/tooltip.tscn" id="13_ahq3m"]
+[ext_resource type="PackedScene" uid="uid://lw4vyh74oxpf" path="res://scenes/objects/curtains.tscn" id="14_h1i33"]
+[ext_resource type="PackedScene" uid="uid://m2778jt0bwv0" path="res://scenes/objects/textbox.tscn" id="15_t74gk"]
+
+[node name="Shop" type="Node2D" unique_id=705040362]
+script = ExtResource("1_fgnxd")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1078550184]
+position = Vector2(480, 270)
+texture = ExtResource("2_vanom")
+
+[node name="background_shade" type="ColorRect" parent="background" unique_id=338946741]
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="crates" type="Node2D" parent="." unique_id=1025382775]
+
+[node name="ShopPalletes" type="Sprite2D" parent="crates" unique_id=394750504]
+position = Vector2(924, 458)
+texture = ExtResource("3_a0h4c")
+
+[node name="crateL" type="Sprite2D" parent="crates" unique_id=521599543]
+position = Vector2(312, 484)
+texture = ExtResource("4_xxwh2")
+
+[node name="crateR" type="Sprite2D" parent="crates" unique_id=320042971]
+position = Vector2(716, 484)
+texture = ExtResource("4_xxwh2")
+
+[node name="shelves" type="Node2D" parent="." unique_id=53597586]
+
+[node name="ropeL" type="Sprite2D" parent="shelves" unique_id=1194027535]
+position = Vector2(626, 113)
+texture = ExtResource("9_joeic")
+
+[node name="ropeR" type="Sprite2D" parent="shelves" unique_id=1314182028]
+position = Vector2(876, 101)
+texture = ExtResource("9_joeic")
+
+[node name="shelfD" type="Sprite2D" parent="shelves" unique_id=1646323721]
+position = Vector2(749, 217)
+texture = ExtResource("10_4m8xs")
+
+[node name="shelfU" type="Sprite2D" parent="shelves" unique_id=644427677]
+position = Vector2(746, 108)
+texture = ExtResource("10_4m8xs")
+
+[node name="Shopkeep" parent="." unique_id=2032740279 instance=ExtResource("12_hwkp1")]
+position = Vector2(317, 325)
+current_eyes = 2
+current_mouth = 3
+
+[node name="Tooltip" parent="." unique_id=1162525219 instance=ExtResource("13_ahq3m")]
+position = Vector2(1028, 38)
+
+[node name="Curtains" parent="." unique_id=1277515659 instance=ExtResource("14_h1i33")]
+position = Vector2(479, 318)
+
+[node name="Textbox" parent="." unique_id=1887623372 instance=ExtResource("15_t74gk")]
+visible = false
+position = Vector2(378, 9)
+symbol_delay = 0.08
+
+[node name="Prize" parent="." unique_id=325396486 instance=ExtResource("10_xf6dy")]
+position = Vector2(726, 375)
+
+[node name="timer_start_speak" type="Timer" parent="." unique_id=1699390698]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="timer_start_speak" to="." method="_on_timer_start_speak_timeout"]
