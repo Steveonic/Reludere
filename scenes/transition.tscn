@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://g46nmjimh1r4"]
+
+[ext_resource type="Script" uid="uid://tfawmqcfjuqv" path="res://scripts/transition.gd" id="1_rerct"]
+
+[node name="Transition" type="CanvasLayer" unique_id=959415409]
+layer = 100
+script = ExtResource("1_rerct")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1765450932]
+offset_right = 960.0
+offset_bottom = 640.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

@@ -18,11 +18,11 @@ shader_parameter/outline_width = 2.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ijhxg"]
 size = Vector2(53, 56)
 
-[node name="BallKnowledge" type="Control" unique_id=415137621 node_paths=PackedStringArray("sprite")]
+[node name="BallKnowledge" type="Control" unique_id=415137621]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_w6xmm")
-sprite = NodePath("sprite")
+scene = "balls_deck"
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=1488367434]
 modulate = Color(0.8862745, 0.8862745, 0.8862745, 1)
@@ -42,6 +42,3 @@ area = NodePath("../area")
 metadata/_custom_type_script = "uid://ddigd2mc40f7w"
 
 [connection signal="input_event" from="area" to="." method="_on_area_input_event"]
-[connection signal="mouse_entered" from="area" to="." method="_on_area_mouse_entered"]
-[connection signal="mouse_exited" from="area" to="." method="_on_area_mouse_exited"]
-

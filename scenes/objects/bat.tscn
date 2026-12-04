@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dmyum05256ham"]
+
+[ext_resource type="Shader" uid="uid://evmb6tftgm2y" path="res://shaders/3d_card.gdshader" id="1_dfh1d"]
+[ext_resource type="Texture2D" uid="uid://b3qjiaf1fi7s3" path="res://assets/sprites/shop/bat.png" id="2_oyl2e"]
+[ext_resource type="Script" uid="uid://ca0ryveajx2xa" path="res://scripts/ball_knowledge.gd" id="3_oyl2e"]
+[ext_resource type="Script" uid="uid://ddigd2mc40f7w" path="res://scripts/hover3d_component.gd" id="3_wv483"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lb6t8"]
+shader = ExtResource("1_dfh1d")
+shader_parameter/x_rot = 0.0
+shader_parameter/y_rot = 0.0
+shader_parameter/fov = 90.0
+shader_parameter/shine_strength = 0.25
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lb6t8"]
+size = Vector2(147, 94)
+
+[node name="Bat" type="Control" unique_id=1008620672]
+material = SubResource("ShaderMaterial_lb6t8")
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("3_oyl2e")
+scene = "level"
+
+[node name="Hover3DComponent" type="Node" parent="." unique_id=107743299 node_paths=PackedStringArray("sprite", "area")]
+script = ExtResource("3_wv483")
+sprite = NodePath("../Sprite2D")
+area = NodePath("../area")
+metadata/_custom_type_script = "uid://ddigd2mc40f7w"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1088295577]
+texture = ExtResource("2_oyl2e")
+
+[node name="area" type="Area2D" parent="." unique_id=1096740566]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area" unique_id=1436549374]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_lb6t8")
+
+[connection signal="input_event" from="area" to="." method="_on_area_input_event"]

@@ -17,6 +17,7 @@ extends Node2D
 @export var shop_cards: Array[Node2D] = []
 @export var ball_cards: Array[Node2D] = [];
 @export var tooltip : Tooltip;
+@export var textbox : Node2D;
 
 var hovered_card: ItemData = null;
 
@@ -25,6 +26,7 @@ func _ready() -> void:
 	#randomize_shopkeeper_emotion();
 	restock_shop();
 	restock_balls();
+	$Curtains.play("open");
 	for card in shop_cards + ball_cards:
 		card.hovered.connect(_on_card_hovered);
 		card.unhovered.connect(_on_card_unhovered);
@@ -76,6 +78,24 @@ func randomize_shopkeeper_emotion():
 	get_shopkeep().set_random_expression();
 
 
+func say_something():
+	match randi_range(1, 9):
+		1: textbox.say("Thank you for your purchase!");
+		2: textbox.say("No refunds.");
+		3: textbox.say("Thank you for support!");
+		4: textbox.say("Leave a tip?");
+		5: textbox.say("Good choice.");
+		6: textbox.say("Untill we meet again.");
+		7: textbox.say("Good luck on the field.");
+		8: textbox.say("Score good!");
+		9: textbox.say("Show 'em all!");
+
+
+func emote_on_buy():
+	randomize_shopkeeper_emotion();
+	say_something();
+
+
 func restock_shop():
 	var available_items : Array[ItemData] = ItemDatabase.items.duplicate();
 	available_items.shuffle();
@@ -120,3 +140,8 @@ func _on_card_unhovered(item : ItemData) -> void:
 	if (hovered_card == item):
 		hovered_card = null; 	
 		tooltip.visible = false;
+
+
+func _on_timer_timeout() -> void:
+	emote_on_buy();
+	#$Textbox.say("Take the bat. Show me your guts.");
