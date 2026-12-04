@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cs02fq7a52su7"]
+
+[ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="1_0bpdh"]
+
+[node name="Credits" type="Node2D" unique_id=2051935655]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=884185550]
+offset_right = 967.0
+offset_bottom = 548.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=2005032654]
+offset_left = 88.0
+offset_top = 136.0
+offset_right = 880.0
+offset_bottom = 196.0
+theme_override_fonts/font = ExtResource("1_0bpdh")
+theme_override_font_sizes/font_size = 48
+text = "Thank you for playing!"
+
+[node name="Label2" type="Label" parent="." unique_id=727543959]
+offset_left = 72.0
+offset_top = 419.0
+offset_right = 900.0
+offset_bottom = 479.0
+theme_override_fonts/font = ExtResource("1_0bpdh")
+theme_override_font_sizes/font_size = 24
+text = "A game by Racoon_Killer_, Steveonic and Wawand"
+horizontal_alignment = 1
+vertical_alignment = 1

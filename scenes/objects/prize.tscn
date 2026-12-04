@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dker82wnaas27"]
+
+[ext_resource type="Script" uid="uid://ca0ryveajx2xa" path="res://scripts/ball_knowledge.gd" id="1_4squc"]
+[ext_resource type="Texture2D" uid="uid://vsaif5018wft" path="res://assets/sprites/shop/prize.png" id="1_ulqpt"]
+[ext_resource type="Script" uid="uid://ddigd2mc40f7w" path="res://scripts/hover3d_component.gd" id="2_4squc"]
+[ext_resource type="AudioStream" uid="uid://dr51frupruybo" path="res://assets/audio/sfx/pick.ogg" id="3_h2xf6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lb6t8"]
+
+[node name="Prize" type="Control" unique_id=1832006721]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4squc")
+scene = "credits"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=549665111]
+texture = ExtResource("1_ulqpt")
+
+[node name="area" type="Area2D" parent="." unique_id=881246014]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area" unique_id=1396356463]
+scale = Vector2(8.532829, 8.532829)
+shape = SubResource("RectangleShape2D_lb6t8")
+
+[node name="Hover3DComponent" type="Node" parent="." unique_id=2044815771 node_paths=PackedStringArray("sprite", "area")]
+script = ExtResource("2_4squc")
+sprite = NodePath("../Sprite2D")
+area = NodePath("../area")
+sound = ExtResource("3_h2xf6")
+metadata/_custom_type_script = "uid://ddigd2mc40f7w"
+
+[connection signal="input_event" from="area" to="." method="_on_area_input_event"]

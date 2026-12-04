@@ -83,6 +83,7 @@ position = Vector2(479, 318)
 animation = &"open"
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1949429714]
+z_index = 1001
 offset_left = 379.0
 offset_top = 488.0
 offset_right = 551.0
