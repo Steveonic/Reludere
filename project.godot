@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Reludere"
-run/main_scene="uid://txmt3ig38324"
+run/main_scene="uid://deyk1w55ebyrw"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

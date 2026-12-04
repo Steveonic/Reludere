@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b3qjiaf1fi7s3" path="res://assets/sprites/shop/bat.png" id="2_oyl2e"]
 [ext_resource type="Script" uid="uid://ca0ryveajx2xa" path="res://scripts/ball_knowledge.gd" id="3_oyl2e"]
 [ext_resource type="Script" uid="uid://ddigd2mc40f7w" path="res://scripts/hover3d_component.gd" id="3_wv483"]
+[ext_resource type="AudioStream" uid="uid://dr51frupruybo" path="res://assets/audio/sfx/pick.ogg" id="4_wv483"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lb6t8"]
 shader = ExtResource("1_dfh1d")
@@ -29,6 +30,7 @@ scene = "level"
 script = ExtResource("3_wv483")
 sprite = NodePath("../Sprite2D")
 area = NodePath("../area")
+sound = ExtResource("4_wv483")
 metadata/_custom_type_script = "uid://ddigd2mc40f7w"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1088295577]

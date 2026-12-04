@@ -11,7 +11,7 @@ func _process(delta: float):
 		var tween = create_tween();
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT);
 		tween.tween_property(panel_container, "position:y", panel_container.position.y + 100.0, 0.5);
-		curtains.play("open");
+		curtains.open();
 		timer_speech.start();
 
 

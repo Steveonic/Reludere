@@ -13,6 +13,7 @@ signal unhovered(item: ItemData)
 @export var canvas_group: CanvasGroup;
 @export var sprite: Sprite2D;
 
+@onready var buy_audio := $Buy;
 
 func _ready() -> void:
 	if (item_data): _update_card();
@@ -35,3 +36,8 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	unhovered.emit(item_data);
+
+
+func _on_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+		buy_audio.play();

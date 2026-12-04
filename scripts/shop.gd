@@ -14,7 +14,7 @@ extends Node2D
 @export var artefact_price3: Node2D;
 @export var artefact_price4: Node2D;
 
-@export var shop_cards: Array[Node2D] = []
+@export var shop_cards: Array[Node2D] = [];
 @export var ball_cards: Array[Node2D] = [];
 @export var object_cards: Array[Node2D] = [];
 @export var tooltip : Tooltip;
@@ -24,11 +24,11 @@ var hovered_card: ItemData = null;
 
 func _ready() -> void:
 	#set_obstacles_prices([1, 2, 3])
-	#randomize_shopkeeper_emotion();
+	#emote_on_buy();
 	restock_shop();
 	restock_balls();
 	restock_objects();
-	$Curtains.play("open");
+	$Curtains.open();
 	for card in shop_cards + ball_cards + object_cards:
 		card.hovered.connect(_on_card_hovered);
 		card.unhovered.connect(_on_card_unhovered);
