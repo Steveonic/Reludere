@@ -39,6 +39,7 @@ shape = SubResource("RectangleShape2D_ijhxg")
 script = ExtResource("4_0wj83")
 sprite = NodePath("../sprite")
 area = NodePath("../area")
+idle_sway_strength = 3.0
 metadata/_custom_type_script = "uid://ddigd2mc40f7w"
 
 [connection signal="input_event" from="area" to="." method="_on_area_input_event"]
