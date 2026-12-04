@@ -2,10 +2,10 @@
   {
     "id": "2nd_place",
     "name": "2nd Place Medal",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/2nd_place.png",
     "silly": "My destiny, huh?",
-    "description": "desc"
+    "description": "Decrease points requirement for the round by 10%."
   },
   {
     "id": "bagel",
@@ -13,7 +13,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/bagel.png",
     "silly": "Expected something? That's just a bagel.",
-    "description": "desc"
+    "description": "+5 points for each succesful bat hit."
   },
   {
     "id": "balloon_dog",
@@ -21,7 +21,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/ballon_dog.png",
     "silly": "Does it bark?",
-    "description": "desc"
+    "description": "+5 to health for all balls."
   },
   {
     "id": "bone",
@@ -29,7 +29,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/bone.png",
     "silly": "Better not to question from who it is.",
-    "description": "desc"
+    "description": "+25 points after any ball breaks."
   },
   {
     "id": "broken_record",
@@ -37,7 +37,7 @@
     "rarity": "LEGENDARY",
     "sprite": "res://assets/sprites/shop/items/broken_record.png",
     "silly": "3 whole hours of noise music.",
-    "description": "desc"
+    "description": "Every special zone has a chance to give points again."
   },
   {
     "id": "divorce_papers",
@@ -45,7 +45,7 @@
     "rarity": "LEGENDARY",
     "sprite": "res://assets/sprites/shop/items/divorce_papers.png",
     "silly": "Not sure how it got here.",
-    "description": "desc"
+    "description": "+1 to multiplier after each ball break."
   },
   {
     "id": "goose",
@@ -53,7 +53,7 @@
     "rarity": "LEGENDARY",
     "sprite": "res://assets/sprites/shop/items/goose.png",
     "silly": "HONK!",
-    "description": "desc"
+    "description": "Splits every ball into 2 with halved health."
   },
   {
     "id": "hungry_wurm",
@@ -61,7 +61,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/hungry_wurm.png",
     "silly": "Magestic creature.",
-    "description": "desc"
+    "description": "Gives 10% of scored points from the last round at the beginning of a new one."
   },
   {
     "id": "mark_of_approval",
@@ -69,7 +69,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/mark_of_approval.png",
     "silly": "Good Job!",
-    "description": "desc"
+    "description": "You feel better about yourself."
   },
   {
     "id": "no_no_more",
@@ -77,15 +77,15 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/no_no_more.png",
     "silly": "I can't stand it!",
-    "description": "desc"
+    "description": "Instead of health, each ball lasts for 10 seconds."
   },
   {
     "id": "old_crown",
     "name": "Old Crown",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/old_crown.png",
     "silly": "Probably fake.",
-    "description": "desc"
+    "description": "+4 to multiplier at the start of the round."
   },
   {
     "id": "paper_star",
@@ -93,7 +93,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/paper_star.png",
     "silly": "Fly me to the moon...",
-    "description": "desc"
+    "description": "Special zones give 50% more points."
   },
   {
     "id": "party_hat",
@@ -101,39 +101,39 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/party_hat.png",
     "silly": "Let's get this party started!",
-    "description": "desc"
+    "description": "Every 10th bat hit gives additional 100 points."
   },
   {
     "id": "rabbit_foot",
     "name": "Rabbit's Foot",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/rabbit_foot.png",
     "silly": "Guarantied magic effect.",
-    "description": "desc"
+    "description": "Increace the probability of chance-based items and balls."
   },
   {
     "id": "record",
     "name": "Vinyl Record",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/record.png",
     "silly": "Ever heard of 0n15xjstlm?",
-    "description": "desc"
+    "description": "Break every ball that is hit with the bat."
   },
   {
     "id": "silver_ring",
     "name": "Silver Ring",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/silver_ring.png",
     "silly": "Belonged to a man a long time ago. Now does not. That's how owning works.",
-    "description": "desc"
+    "description": "+200 points at the start of a round."
   },
   {
     "id": "unknown_animal_plush",
     "name": "Unknown Animal Plush",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/unknown_animal_plush.png",
     "silly": "I... I really do not know what it is.",
-    "description": "desc"
+    "description": "Copies effect of anither artefact at the start of a round."
   },
   {
     "id": "water_bottle",
@@ -141,15 +141,15 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/water_bottle.png",
     "silly": "Stay hydrated.",
-    "description": "desc"
+    "description": "Restore 2 health after hitting a ball with the bat."
   },
   {
     "id": "weird_crystal",
     "name": "Weird Crystal",
-    "rarity": "COMMON",
+    "rarity": "RARE",
     "sprite": "res://assets/sprites/shop/items/weird_crystal.png",
     "silly": "1.76 MHz resonance.",
-    "description": "desc"
+    "description": "Ball collisions give additional 20 points."
   },
   {
     "id": "wing",
@@ -157,7 +157,7 @@
     "rarity": "COMMON",
     "sprite": "res://assets/sprites/shop/items/wing.png",
     "silly": "Feel free as a...",
-    "description": "desc"
+    "description": "Increace balls speed by 20%."
   }
 ]
 

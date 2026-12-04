@@ -6,9 +6,14 @@ var items_by_id: Dictionary = {};
 var balls: Array[ItemData] = [];
 var balls_by_id: Dictionary = {};
 
+var objects: Array[ItemData] = [];
+var objects_by_id: Dictionary = {};
+
 func _ready() -> void:
 	items = _load_from_json("res://data/items.json", items_by_id);
 	balls = _load_from_json("res://data/balls.json", balls_by_id);
+	objects = _load_from_json("res://data/objects.json", objects_by_id);
+
 
 func _load_from_json(path: String, id_dict: Dictionary) -> Array[ItemData]:
 	var result: Array[ItemData] = [];

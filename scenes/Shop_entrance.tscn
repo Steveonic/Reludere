@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://deyk1w55ebyrw"]
+
+[ext_resource type="Script" uid="uid://d3ry7gt5co0us" path="res://scripts/shop_entrance.gd" id="1_p2fhk"]
+[ext_resource type="Texture2D" uid="uid://81ni5niijurq" path="res://assets/sprites/shop/shop_background.png" id="2_lfyys"]
+[ext_resource type="Texture2D" uid="uid://cw8tsk6mx6t4v" path="res://assets/sprites/shop/shop_palletes.png" id="3_71vwd"]
+[ext_resource type="Texture2D" uid="uid://cseru0gioqqvr" path="res://assets/sprites/shop/shop_crate.png" id="4_rl8bv"]
+[ext_resource type="Texture2D" uid="uid://b07xcm3g53vtu" path="res://assets/sprites/shop/shop_rope.png" id="9_mnrdl"]
+[ext_resource type="PackedScene" uid="uid://dmyum05256ham" path="res://scenes/objects/bat.tscn" id="10_dxwvi"]
+[ext_resource type="Texture2D" uid="uid://cbfjhbjpc1vv1" path="res://assets/sprites/shop/shop_shelf.png" id="10_ugf8i"]
+[ext_resource type="PackedScene" uid="uid://i4mc40j3wt4u" path="res://scenes/objects/shopkeep.tscn" id="12_6nsxg"]
+[ext_resource type="FontFile" uid="uid://b63nic5wbmogm" path="res://assets/fonts/font.ttf" id="12_iy0av"]
+[ext_resource type="PackedScene" uid="uid://dluyt6hcr51xb" path="res://scenes/objects/tooltip.tscn" id="13_wbgt4"]
+[ext_resource type="PackedScene" uid="uid://lw4vyh74oxpf" path="res://scenes/objects/curtains.tscn" id="14_oge10"]
+[ext_resource type="PackedScene" uid="uid://m2778jt0bwv0" path="res://scenes/objects/textbox.tscn" id="15_m5tfv"]
+
+[node name="Shop" type="Node2D" unique_id=705040362]
+script = ExtResource("1_p2fhk")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1078550184]
+position = Vector2(480, 270)
+texture = ExtResource("2_lfyys")
+
+[node name="background_shade" type="ColorRect" parent="background" unique_id=338946741]
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="crates" type="Node2D" parent="." unique_id=1025382775]
+
+[node name="ShopPalletes" type="Sprite2D" parent="crates" unique_id=394750504]
+position = Vector2(924, 458)
+texture = ExtResource("3_71vwd")
+
+[node name="crateL" type="Sprite2D" parent="crates" unique_id=521599543]
+position = Vector2(312, 484)
+texture = ExtResource("4_rl8bv")
+
+[node name="crateR" type="Sprite2D" parent="crates" unique_id=320042971]
+position = Vector2(716, 484)
+texture = ExtResource("4_rl8bv")
+
+[node name="shelves" type="Node2D" parent="." unique_id=53597586]
+
+[node name="ropeL" type="Sprite2D" parent="shelves" unique_id=1194027535]
+position = Vector2(626, 113)
+texture = ExtResource("9_mnrdl")
+
+[node name="ropeR" type="Sprite2D" parent="shelves" unique_id=1314182028]
+position = Vector2(876, 101)
+texture = ExtResource("9_mnrdl")
+
+[node name="shelfD" type="Sprite2D" parent="shelves" unique_id=1646323721]
+position = Vector2(749, 217)
+texture = ExtResource("10_ugf8i")
+
+[node name="shelfU" type="Sprite2D" parent="shelves" unique_id=644427677]
+position = Vector2(746, 108)
+texture = ExtResource("10_ugf8i")
+
+[node name="Shopkeep" parent="." unique_id=2032740279 instance=ExtResource("12_6nsxg")]
+position = Vector2(317, 325)
+
+[node name="Tooltip" parent="." unique_id=1162525219 instance=ExtResource("13_wbgt4")]
+position = Vector2(1028, 38)
+
+[node name="Textbox" parent="." unique_id=1887623372 instance=ExtResource("15_m5tfv")]
+visible = false
+position = Vector2(378, 9)
+symbol_delay = 0.08
+
+[node name="Bat" parent="." unique_id=1008620672 instance=ExtResource("10_dxwvi")]
+offset_left = 332.0
+offset_top = 428.0
+offset_right = 332.0
+offset_bottom = 428.0
+
+[node name="Curtains" parent="." unique_id=1277515659 instance=ExtResource("14_oge10")]
+position = Vector2(479, 318)
+animation = &"open"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1949429714]
+offset_left = 379.0
+offset_top = 488.0
+offset_right = 551.0
+offset_bottom = 528.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer" unique_id=1649559513]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("12_iy0av")
+text = "Press Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+justification_flags = 161
+
+[node name="timer_speech" type="Timer" parent="." unique_id=1564589799]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="timer_speech" to="." method="_on_timer_speech_timeout"]
