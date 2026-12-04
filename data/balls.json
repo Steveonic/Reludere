@@ -1,0 +1,59 @@
+[
+  {
+    "id": "beach_ball",
+    "name": "Beach Ball",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/balls/beach.png",
+    "silly": "A start of a beach episode?",
+    "description": "desc"
+  },
+  {
+    "id": "bomb_ball",
+    "name": "Bomb",
+    "rarity": "RARE",
+    "sprite": "res://assets/sprites/shop/balls/bomb.png",
+    "silly": "Go Go Little Bomb! (check it out on itch btw)",
+    "description": "desc"
+  },
+  {
+    "id": "d20_ball",
+    "name": "D20",
+    "rarity": "LEGENDARY",
+    "sprite": "res://assets/sprites/shop/balls/d20.png",
+    "silly": "Don't you TRY to roll a seduction check on me.",
+    "description": "desc"
+  },
+  {
+    "id": "eye_ball",
+    "name": "Eyeball",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/balls/eye.png",
+    "silly": "Obviously not mine hehe.",
+    "description": "desc"
+  },
+  {
+    "id": "golf_ball",
+    "name": "Golf Ball",
+    "rarity": "COMMON",
+    "sprite": "res://assets/sprites/shop/balls/golf.png",
+    "silly": "GOLF!",
+    "description": "desc"
+  },
+  {
+    "id": "ice_ball",
+    "name": "Ice Ball",
+    "rarity": "RARE",
+    "sprite": "res://assets/sprites/shop/balls/ice.png",
+    "silly": "So fragile...",
+    "description": "desc"
+  },
+  {
+    "id": "magma_ball",
+    "name": "Magma Ball",
+    "rarity": "LEGENDARY",
+    "sprite": "res://assets/sprites/shop/balls/magma.png",
+    "silly": "Drop it like it's hot. (It really is)",
+    "description": "desc"
+  }
+]
+

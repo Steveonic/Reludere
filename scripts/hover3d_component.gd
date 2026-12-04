@@ -4,7 +4,7 @@ extends Node
 @export var sprite: Sprite2D
 @export var area: Area2D
 
-@export_group("Balatro 3D Hover")
+@export_group("3D Hover")
 @export var max_tilt: float = 20.0
 @export var hover_scale: float = 1.12
 @export var lerp_speed: float = 14.0

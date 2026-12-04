@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cquv1k1ouhaim"]
+
+[ext_resource type="Script" uid="uid://ddgghj56ef83i" path="res://scripts/shop_item_card.gd" id="1_518mg"]
+[ext_resource type="Shader" uid="uid://evmb6tftgm2y" path="res://shaders/3d_card.gdshader" id="1_u32ae"]
+[ext_resource type="Shader" uid="uid://btj3kqu5k3g3b" path="res://shaders/simple_glow.gdshader" id="2_ef5nc"]
+[ext_resource type="Script" uid="uid://ddigd2mc40f7w" path="res://scripts/hover3d_component.gd" id="3_ef5nc"]
+[ext_resource type="Texture2D" uid="uid://big48711qmhpd" path="res://assets/sprites/shop/items/ballon_dog.png" id="4_ef5nc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ef5nc"]
+resource_local_to_scene = true
+shader = ExtResource("2_ef5nc")
+shader_parameter/glow_color = Color(0.2, 0.8, 1, 1)
+shader_parameter/glow_size = 16.00000076
+shader_parameter/glow_intensity = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t4bvu"]
+resource_local_to_scene = true
+shader = ExtResource("1_u32ae")
+shader_parameter/x_rot = 0.0
+shader_parameter/y_rot = 0.0
+shader_parameter/fov = 90.0
+shader_parameter/shine_strength = 0.25
+shader_parameter/outline_enabled = false
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 2.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lb6t8"]
+size = Vector2(86, 86)
+
+[node name="ShopItemCard" type="Node2D" unique_id=512592606 node_paths=PackedStringArray("canvas_group", "sprite")]
+script = ExtResource("1_518mg")
+canvas_group = NodePath("CanvasGroup")
+sprite = NodePath("CanvasGroup/sprite")
+
+[node name="Hover3DComponent" type="Node" parent="." unique_id=740570639 node_paths=PackedStringArray("sprite", "area")]
+script = ExtResource("3_ef5nc")
+sprite = NodePath("../CanvasGroup/sprite")
+area = NodePath("../area")
+metadata/_custom_type_script = "uid://ddigd2mc40f7w"
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1027904585]
+material = SubResource("ShaderMaterial_ef5nc")
+
+[node name="sprite" type="Sprite2D" parent="CanvasGroup" unique_id=752036529]
+material = SubResource("ShaderMaterial_t4bvu")
+texture = ExtResource("4_ef5nc")
+
+[node name="area" type="Area2D" parent="." unique_id=1916675093]
+
+[node name="collision" type="CollisionShape2D" parent="area" unique_id=130097882]
+shape = SubResource("RectangleShape2D_lb6t8")
+
+[connection signal="mouse_entered" from="area" to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="area" to="." method="_on_mouse_exited"]
