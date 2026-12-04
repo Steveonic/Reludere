@@ -5,15 +5,16 @@ extends Node
 @export var area : Area2D;
 
 @export_group("3D Hover")
-@export var max_tilt: float = 20.0;
-@export var hover_scale: float = 1.12;
-@export var lerp_speed: float = 14.0;
-@export var idle_sway: bool = true;
+@export var max_tilt : float = 20.0;
+@export var hover_scale : float = 1.12;
+@export var lerp_speed : float = 14.0;
+@export var idle_sway : bool = true;
+@export var idle_sway_strength : float = 6.0;
 
-var is_hovered: bool = false;
-var target_rot: Vector2 = Vector2.ZERO;
-var time: float = 0.0;
-var base_scale: Vector2 = Vector2.ONE;
+var is_hovered : bool = false;
+var target_rot : Vector2 = Vector2.ZERO;
+var time : float = 0.0;
+var base_scale : Vector2 = Vector2.ONE;
 
 
 func _ready():
@@ -34,8 +35,8 @@ func _process(delta: float):
 		target_rot.y = offset.x * max_tilt;
 	else:
 		if (idle_sway):
-			target_rot.x = sin(time * 2.0) * 3.0;
-			target_rot.y = cos(time * 1.5) * 3.0;
+			target_rot.x = sin(time * 2.0) * idle_sway_strength;
+			target_rot.y = cos(time * 1.5) * idle_sway_strength;
 		else:
 			target_rot = Vector2.ZERO;
 	
